@@ -1,6 +1,7 @@
 """FastAPI endpoints exposing the Odoo sales workflow."""
 
 import base64
+import os
 from datetime import datetime, timezone
 import ssl
 import xmlrpc.client
@@ -18,10 +19,11 @@ except ImportError as exc:  # pragma: no cover - documented dependency
 # ---------------------------------------------------------------------------
 # Odoo connection setup
 # ---------------------------------------------------------------------------
-URL = "https://edu-heclausanne-europe.odoo.com"
-DB = "edu-heclausanne-europe"
-USER = "your-odoo-user@example.com"
-PW = "REMOVED"
+# Credentials are read from the environment (see .env.example); never hard-code them.
+URL = os.getenv("ODOO_URL", "https://your-instance.odoo.com")
+DB = os.getenv("ODOO_DB", "your-database")
+USER = os.getenv("ODOO_USER", "")
+PW = os.getenv("ODOO_PASSWORD", "")
 SSL_CONTEXT = ssl.create_default_context(cafile=certifi.where())
 
 
